@@ -59,9 +59,6 @@ function mesh(g,c,sx,sy,sz,x,y,z,p=sc){const m=new T.Mesh(g,c.isMaterial?c:M(c))
 const box=(c,w,h,d,x,y,z,p)=>mesh(geoB,c,w,h,d,x,y,z,p);
 const ground=box(0x5f8f4a,480,1,480,0,-.6,0);ground.receiveShadow=true;
 const road=new T.MeshPhongMaterial({color:0x3b3d42,shininess:2});
-for(let i=-3;i<=3;i++){const c=i*60;
- for(const m of[box(0xb9b3a8,374,.1,20,0,0,c),box(0xb9b3a8,20,.11,374,c,0,0),box(road,374,.1,14,0,.05,c),box(roadV,14,.11,374,c,.05,0)])m.receiveShadow=true;
- for(let t=-175;t<180;t+=8)if(Math.abs(t-Math.round(t/60)*60)>9){box(0xe8e4d0,3,.02,.3,t,.12,c);box(0xe8e4d0,.3,.02,3,c,.12,t)}}
 function tex(base,draw,rx=1,ry=1){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,256,256);draw(g);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=4;return t}
 const bintik=(n,a)=>g=>{for(let i=0;i<n;i++){g.fillStyle=R()<.5?`rgba(0,0,0,${a})`:`rgba(255,255,255,${a})`;g.fillRect(R()*256,R()*256,2+R()*2,2+R()*2)}};
 const aspal=g=>{bintik(2500,.14)(g);g.fillStyle='rgba(0,0,0,.18)';for(let i=0;i<5;i++)g.fillRect(R()*220,R()*220,20+R()*40,10+R()*30)};
@@ -70,9 +67,12 @@ ground.material=mats.tanah=new T.MeshLambertMaterial({map:tex('#5f8f4a',bintik(3
 const tembok=c=>mats['t'+c]||(mats['t'+c]=new T.MeshLambertMaterial({color:c,map:tex('#fff',g=>{bintik(900,.05)(g);for(let i=0;i<14;i++){g.fillStyle='rgba(70,55,35,.07)';g.fillRect(R()*256,R()*60,3+R()*9,40+R()*190)}g.fillStyle='rgba(60,45,30,.22)';g.fillRect(0,230,256,26)})}));
 const limas=new T.ConeGeometry(.707,1,4).toNonIndexed();limas.rotateY(Math.PI/4);limas.computeVertexNormals();
 mats.genteng=new T.MeshLambertMaterial({map:tex('#b0533a',g=>{for(let y=0;y<256;y+=16){g.fillStyle='#0004';g.fillRect(0,y,256,4);for(let x=0;x<256;x+=16){g.fillStyle='#fff2';g.fillRect(x+(y%32?8:0),y+5,6,10)}}},4,2)});
+for(let i=-3;i<=3;i++){const c=i*60;
+ for(const m of[box(0xb9b3a8,374,.1,20,0,0,c),box(0xb9b3a8,20,.11,374,c,0,0),box(road,374,.1,14,0,.05,c),box(roadV,14,.11,374,c,.05,0)])m.receiveShadow=true;
+ for(let t=-175;t<180;t+=8)if(Math.abs(t-Math.round(t/60)*60)>9){box(0xe8e4d0,3,.02,.3,t,.12,c);box(0xe8e4d0,.3,.02,3,c,.12,t)}}
 const walls=[],lamp=new T.MeshBasicMaterial({color:0x888877}),win=new T.MeshBasicMaterial({color:0x35505f});
 function sign(text,w,x,y,z,bg='#146c43'){const c=document.createElement('canvas');c.width=512;c.height=96;const g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,512,96);g.fillStyle='#fff';g.font='bold 50px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,256,50,490);
- const m=new T.Mesh(new T.PlaneGeometry(w,w*.1875),new T.MeshBasicMaterial({map:new T.CanvasTexture(c)}));m.position.set(x,y,z);m.rotation.y=Math.PI;sc.add(m)}
+ const m=new T.Mesh(new T.PlaneGeometry(w,w*.1875),new T.MeshBasicMaterial({map:new T.CanvasTexture(c)}));m.position.set(x,y,z);m.rotation.y=Math.PI;sc.add(m);return m}
 function building(x,z,w,h,d,col){box(tembok(col),w,h,d,x,h/2,z).castShadow=true;if(h<8)mesh(limas,mats.genteng,w+1.4,2.6,d+1.4,x,h+1.3,z).castShadow=true;else{box(0x77746d,w+.6,.6,d+.6,x,h+.3,z);box(0xe8872e,1.6,1.4,1.6,x+w/4,h+1.3,z)}
  for(let y=2;y<h-1;y+=3.2)for(let i=-w/2+2;i<w/2-1;i+=3.5){box(win,1.6,1.4,.1,x+i,y,z-d/2-.05)}
  box(0x5a3a28,1.8,2.5,.12,x,1.25,z-d/2-.08);box(0xd9c27a,.12,.12,.08,x+.55,1.25,z-d/2-.16);const kn=pick([0xc0392b,0x1f7a5a,0x2563a8,0xd98e04]);box(kn,w*.8,.18,1.5,x,2.85,z-d/2-.75);box(0x8d8a82,w+.6,.3,d+.6,x,.15,z);
@@ -137,18 +137,18 @@ function vehicle(type,col){const g=new T.Group();g.wheels=[];const b=g.body=new 
   for(const x of[-.6,.6]){box(lamp,.35,.2,.1,x,.9,l/2+.02,b);box(0xbb1111,.35,.2,.1,x,.9,-l/2-.02,b)}}
  const motor=type=='motor'||type=='sepeda';mesh(geoC,bayang,motor?.55:type=='bus'||type=='truk'?1.6:1.3,.01,motor?1.2:type=='bus'?4.4:type=='truk'?3.6:2.4,0,.13,0,g);
  sc.add(g);return g}
-const traffic=[];
+const traffic=[],parkir=[];
 for(let i=0;i<34;i++){const type=pick(['motor','motor','ojol','mobil','mobil','angkot','bus','truk','sepeda']);
  const g=vehicle(type=='ojol'?'motor':type,type=='ojol'?0x14a05a:type=='angkot'?0x1e9bd7:pick([0xc0392b,0xeeeeee,0x2c3e50,0xf1c40f,0x7f8c8d]));
  if(type=='motor'||type=='ojol'||type=='sepeda'){const h=npcHuman({helm:type=='ojol'?0x14a05a:0x222222});if(type=='ojol')h.children.forEach(c=>{if(c.geometry===torsoG)c.material=M(0x14a05a)});pose(h,true);h.position.set(0,.15,-.35);g.add(h)}
  const ax=i%2,d=R()<.5?1:-1;traffic.push({g,ax,d,r:(i%7-3)*60,p:R()*360-180,v:type=='sepeda'?4:8+R()*5,s:0})}
 for(let i=0;i<14;i++){const g=vehicle(pick(['motor','mobil']),pick([0xc0392b,0x2c3e50,0xeeeeee]));g.position.set((i%6-3)*60+20+i%3*4,0,(i%5-2)*60+12);g.rotation.y=i%2*Math.PI;parkir.push(g)}
-const npcs=[],parkir=[];
+const npcs=[];
 for(let i=0;i<70;i++){const h=npcHuman(),p=POI[i%POI.length],sit=i%7==0;
  h.position.set(p.x+R()*24-12,sit?-.4:0,p.z+(sit?4.5:3+R()));if(sit){pose(h,true);box(0x8b5a2b,1,.5,.6,h.position.x,.25,h.position.z-.2)}
  npcs.push({h,sit,bx:p.x,d:R()<.5?1:-1,t:R()*9})}
 const bike=vehicle('motor',S.motor),me=human(S.jaket,0x23272f,{helm:S.helm});
-sign('OjolKu',.8,0,0,0);const tag=sc.children.pop();tag.position.set(0,1.32,-.19);me.add(tag);
+const tag=sign('OjolKu',.8,0,0,0);tag.position.set(0,1.32,-.19);me.add(tag);
 const rack=box(0x14a05a,.7,.6,.6,0,1.35,-1.05,bike);rack.visible=false;
 const head=new T.SpotLight(0xfff0c0,0,45,.5,.5);head.position.set(0,1.3,.8);head.target.position.set(0,0,12);bike.add(head,head.target);
 const beacon=mesh(geoC,new T.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.4}),3,18,3,0,9,0);beacon.visible=false;
