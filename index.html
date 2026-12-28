@@ -10,13 +10,17 @@ button{border:0;border-radius:12px;background:#167a48;color:#fff;font-weight:700
 .hide{display:none!important}
 #menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;gap:9px;padding:24px;width:min(300px,75vw);background:linear-gradient(90deg,#08251bee,#08251b00)}
 h1{font-size:34px;line-height:1;margin-bottom:12px}
-#top{position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;background:#08251bcc;padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.5;max-width:62vw}
+#burger{position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;width:46px;height:46px;font-size:24px;padding:0;background:#08251bdd}
+#dd{position:fixed;top:calc(60px + env(safe-area-inset-top));left:8px;display:flex;flex-direction:column;gap:5px;background:#08251bf2;padding:8px;border-radius:14px;width:190px;max-height:75vh;overflow:auto;z-index:4}
+#lr{left:14px;bottom:26px;display:flex;gap:10px}#lr button{width:68px;height:68px;font-size:26px;background:#08251bcc;touch-action:none}
+#wheel{left:16px;bottom:22px;width:132px;height:132px;border-radius:50%;border:14px solid #222c;box-shadow:0 0 0 2px #fff7;background:linear-gradient(#0000 44%,#ddd 44% 56%,#0000 56%)}#wheel::after{content:'';position:absolute;left:45%;top:50%;width:10%;height:50%;background:#ddd}
+#top{position:fixed;top:calc(8px + env(safe-area-inset-top));left:62px;background:#08251bcc;padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.5;max-width:calc(100vw - 200px)}
 #mini{position:fixed;top:calc(8px + env(safe-area-inset-top));right:8px;width:120px;height:120px;border-radius:50%;border:3px solid #fff8}
 #msg{position:fixed;top:32%;left:50%;transform:translate(-50%);background:#000b;padding:9px 16px;border-radius:20px;font-size:14px;text-align:center;pointer-events:none}
 .tc{position:fixed;touch-action:none}
 #joy{left:18px;bottom:24px;width:120px;height:120px;border-radius:50%;background:#fff2;border:2px solid #fff6}
 #knob{position:absolute;left:35px;top:35px;width:46px;height:46px;border-radius:50%;background:#fffc}
-#pad{right:10px;bottom:18px;display:grid;grid-template-columns:repeat(3,64px);gap:7px}
+#pad{right:10px;bottom:18px;display:grid;grid-template-columns:repeat(2,68px);gap:7px}
 #pad button{height:56px;padding:0;background:#08251bcc;touch-action:none}
 #phone{position:fixed;right:50%;transform:translate(50%);top:4vh;width:min(330px,94vw);height:90vh;background:#f3f6f3;color:#17251d;border:8px solid #111;border-radius:30px;display:flex;flex-direction:column;overflow:hidden;z-index:5}
 #tabs{display:flex;background:#fff}
@@ -30,15 +34,15 @@ canvas#map{width:100%;aspect-ratio:1;border-radius:12px}
 <canvas id="g"></canvas>
 <div id="menu"><h1>OjolKu<br>Simulator 3D</h1>
 <button data-m="play">PLAY</button><button data-m="cont">LANJUTKAN</button><button data-m="garasi">GARASI</button><button data-m="set">PENGATURAN</button><button data-m="about">TENTANG GAME</button></div>
-<div id="hud" class="hide"><div id="top"></div><canvas id="mini" width="240" height="240"></canvas>
+<div id="hud" class="hide"><button id="burger" aria-label="Menu">☰</button><div id="dd" class="hide"><button data-d="driver">HP Driver</button><button data-d="maps">Maps</button><button data-d="set">Pengaturan</button><button data-d="setir">Ganti setir</button><button data-d="cam">Ganti kamera</button><button data-d="start">Kembali ke titik awal</button><button data-d="menu">Kembali ke menu utama</button></div><div id="lr" class="tc hide"><button data-k="a">◀</button><button data-k="d">▶</button></div><div id="wheel" class="tc hide"></div><div id="top"></div><canvas id="mini" width="240" height="240"></canvas>
 <div id="joy" class="tc"><div id="knob"></div></div>
-<div id="pad" class="tc"><button data-a="p">HP</button><button data-a="c">Kamera</button><button data-a="h">Klakson</button><button data-a="e">Aksi</button><button data-k="space">Rem</button><button data-k="w" style="background:#167a48">Gas</button></div></div>
+<div id="pad" class="tc"><button data-a="h">Klakson</button><button data-a="e">Aksi</button><button data-k="space">Rem</button><button data-k="w" style="background:#167a48">Gas</button></div></div>
 <div id="msg" class="hide"></div>
 <div id="phone" class="hide"><div id="tabs"><button data-t="driver">Driver</button><button data-t="maps">Maps</button><button data-t="uang">Pendapatan</button><button data-t="garasi">Garasi</button><button data-t="set">Atur</button><button data-t="x">Tutup</button></div><div id="app"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),R=Math.random,pick=a=>a[R()*a.length|0],T=THREE;
-const fresh=()=>({money:50000,today:0,day:new Date().toDateString(),done:0,hist:[],bonus:0,fuel:100,eng:0,jaket:0x14a05a,helm:0x14a05a,motor:0x14a05a,own:['Matic Hijau'],x:30,z:5,vol:.6,q:'med',sens:1,cam:0});
+const fresh=()=>({money:50000,today:0,day:new Date().toDateString(),done:0,hist:[],bonus:0,fuel:100,eng:0,jaket:0x14a05a,helm:0x14a05a,motor:0x14a05a,own:['Matic Hijau'],setir:'joystick',x:30,z:5,vol:.6,q:'med',sens:1,cam:0});
 let S=fresh(),saved=false;
 try{const d=JSON.parse(localStorage.getItem('ojolku'));if(d){S={...S,...d};saved=true}}catch(e){}
 const save=()=>{try{localStorage.setItem('ojolku',JSON.stringify(S));saved=true}catch(e){}};
@@ -89,6 +93,7 @@ for(let x=-150;x<=150;x+=60)for(let z=-180;z<=180;z+=60){box(0x555555,.3,8,.3,x,
 
 const lampu=[0,1].map(()=>new T.MeshBasicMaterial());
 for(let i=-120;i<=120;i+=60)for(let j=-120;j<=120;j+=60){box(0x333333,.2,4,.2,i+8,2,j+8);box(lampu[0],.5,.5,.5,i+8,4.2,j+8);box(0x333333,.2,4,.2,i-8,2,j-8);box(lampu[1],.5,.5,.5,i-8,4.2,j-8)}
+const diam=sc.children.filter(m=>m.isMesh&&!m.isInstancedMesh&&[geoB,geoC,geoS].includes(m.geometry));
 // ===== manusia & kendaraan =====
 function human(shirt,pants,o={}){const g=new T.Group(),skin=pick([0xe0ac7e,0xc68a5e,0xf1c7a0,0xa9714b]);
  const limb=(c,x,y,len,w)=>{const p=new T.Group();p.position.set(x,y,0);box(c,w,len,w,0,-len/2,0,p);g.add(p);return p};
@@ -133,6 +138,9 @@ const clouds=[];for(let i=0;i<18;i++){const c=box(new T.MeshLambertMaterial({col
 const rainPos=new Float32Array(1500*6);for(let i=0;i<1500;i++){const x=R()*60-30,y=R()*30,z=R()*60-30;rainPos.set([x,y,z,x+.1,y-.8,z],i*6)}
 const rg=new T.BufferGeometry();rg.setAttribute('position',new T.BufferAttribute(rainPos,3));const rain=new T.LineSegments(rg,new T.LineBasicMaterial({color:0xbfd8ee,transparent:true,opacity:.6}));rain.frustumCulled=false;sc.add(rain);
 
+const grup=new Map();
+diam.forEach(m=>{const k=[m.geometry.uuid,m.material.uuid,m.castShadow,m.receiveShadow].join();(grup.get(k)||grup.set(k,[]).get(k)).push(m)});
+grup.forEach(a=>{const f=a[0],m=new T.InstancedMesh(f.geometry,f.material,a.length);a.forEach((o,i)=>{o.updateMatrix();m.setMatrixAt(i,o.matrix);sc.remove(o)});m.castShadow=f.castShadow;m.receiveShadow=f.receiveShadow;m.frustumCulled=false;sc.add(m)});
 // ===== audio =====
 let ac,master,eng,engG,rainG,windG;
 function initAudio(){if(ac){ac.resume();return}const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();master=ac.createGain();master.gain.value=S.vol;master.connect(ac.destination);
@@ -173,10 +181,26 @@ const act=a=>{if(!playing)return;if(a=='p')toggle('driver');if(a=='m')toggle('ma
 const keyName=e=>e.code=='Space'?'space':e.code.startsWith('Shift')?'shift':e.key.toLowerCase();
 onkeydown=e=>{const k=keyName(e);if(k=='space'&&playing)e.preventDefault();K[k]=1;if(!e.repeat)act(k)};
 onkeyup=e=>K[keyName(e)]=0;onblur=()=>{for(const k in K)K[k]=0};
-document.querySelectorAll('#pad button').forEach(b=>{const k=b.dataset.k;b.onpointerdown=e=>{e.preventDefault();initAudio();if(k){b.setPointerCapture(e.pointerId);K[k]=1}else act(b.dataset.a)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{if(k)K[k]=0}});
+document.querySelectorAll('#pad button,#lr button').forEach(b=>{const k=b.dataset.k;b.onpointerdown=e=>{e.preventDefault();initAudio();if(k){b.setPointerCapture(e.pointerId);K[k]=1}else act(b.dataset.a)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{if(k)K[k]=0}});
 const J=$('#joy'),jm=e=>{const r=J.getBoundingClientRect();let dx=(e.clientX-r.left-60)/45,dy=(e.clientY-r.top-60)/45;const l=Math.max(1,Math.hypot(dx,dy));joy.x=dx/l;joy.y=dy/l;$('#knob').style.transform=`translate(${joy.x*40}px,${joy.y*40}px)`};
 J.onpointerdown=e=>{J.setPointerCapture(e.pointerId);jm(e)};J.onpointermove=e=>{if(J.hasPointerCapture(e.pointerId))jm(e)};
 J.onpointerup=J.onpointercancel=()=>{joy.x=joy.y=0;$('#knob').style.transform=''};
+
+// ===== setir & menu ☰ =====
+const SETIR={joystick:'Joystick',tombol:'Tombol kiri-kanan',bulat:'Setir bundar'};
+let wheelX=0,st=0;const W=$('#wheel');
+function setir(){joy.x=joy.y=wheelX=0;K.a=K.d=0;$('#knob').style.transform=W.style.transform='';J.classList.toggle('hide',S.setir!='joystick');$('#lr').classList.toggle('hide',S.setir!='tombol');W.classList.toggle('hide',S.setir!='bulat')}
+const wm=e=>{const r=W.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,a=Math.max(-100,Math.min(100,Math.atan2(dx,-dy)*180/Math.PI));wheelX=a/100;W.style.transform=`rotate(${a}deg)`};
+W.onpointerdown=e=>{W.setPointerCapture(e.pointerId);wm(e)};W.onpointermove=e=>{if(W.hasPointerCapture(e.pointerId))wm(e)};
+W.onpointerup=W.onpointercancel=W.onlostpointercapture=()=>{wheelX=0;W.style.transform=''};
+setir();
+$('#burger').onclick=()=>$('#dd').classList.toggle('hide');
+function toMenu(){save();playing=false;open=false;$('#dd').classList.add('hide');$('#phone').classList.add('hide');$('#hud').classList.add('hide');$('#menu').classList.remove('hide')}
+$('#dd').onclick=e=>{const d=e.target.dataset.d;if(!d)return;$('#dd').classList.add('hide');
+ if(d=='menu')toMenu();else if(d=='cam')act('c');
+ else if(d=='start'){x=S.x=30;z=S.z=5;h=Math.PI/2;v=0;riding=true;cam.position.set(x-7,3.8,z);save();say('Kembali ke titik awal')}
+ else if(d=='setir'){const k=Object.keys(SETIR);S.setir=k[(k.indexOf(S.setir)+1)%k.length];setir();save();say('Setir: '+SETIR[S.setir])}
+ else{open=false;toggle(d)}};
 
 // ===== peta =====
 function route(){if(!job)return[];const t=job.stage?job.b:job.a,sx=riding?x:px,sz=riding?z:pz,sn=n=>Math.round(n/60)*60,p=[[sx,sz]],Z=sn(t.z),za=sn(sz),V=sn(sx);
@@ -205,7 +229,7 @@ function render(){const A=$('#app');let s='';
  if(tab=='maps')s=`<canvas id="map" width="600" height="600"></canvas><p>${job?hint():'Belum ada tujuan.'}<br>Hijau: kamu, oranye: kuliner, biru: tempat lain</p>`;
  if(tab=='uang')s=`<div class="box">Saldo <b>${rp(S.money)}</b><br>Hari ini ${rp(S.today)}<br>Order selesai ${S.done}<br>Bonus dan tip ${rp(S.bonus)}</div>`+(S.hist.map(t=>`<div class="box">${t}</div>`).join('')||'<p>Belum ada riwayat. Terima order pertamamu.</p>');
  if(tab=='garasi')s=`<b>Saldo ${rp(S.money)}</b>`+GAR.map((g,i)=>{const own=g[1]!='eng'&&(!g[2]||S.own.includes(g[0]));return`<div class="box">${g[0]}${g[1]=='eng'?' level '+S.eng+'/3':''}<br><button data-buy="${i}">${own?'Pakai':rp(g[1]=='eng'?g[2]*(S.eng+1):g[2])}</button></div>`}).join('');
- if(tab=='set')s=`Volume (0 = mati)<input type="range" data-s="vol" min="0" max="1" step=".1" value="${S.vol}">Grafis dan jarak pandang<select data-s="q">${['low','med','high'].map(q=>`<option ${q==S.q?'selected':''}>${q}</option>`).join('')}</select>Sensitivitas belok<input type="range" data-s="sens" min=".5" max="1.6" step=".1" value="${S.sens}">Kamera<select data-s="cam">${['Dekat','Jauh','Atas'].map((n,i)=>`<option value="${i}" ${i==S.cam?'selected':''}>${n}</option>`).join('')}</select><button data-do="menu">Ke menu utama</button>`;
+ if(tab=='set')s=`Volume (0 = mati)<input type="range" data-s="vol" min="0" max="1" step=".1" value="${S.vol}">Grafis dan jarak pandang<select data-s="q">${['low','med','high'].map(q=>`<option ${q==S.q?'selected':''}>${q}</option>`).join('')}</select>Setir (HP)<select data-s="setir">${Object.entries(SETIR).map(([k,n])=>`<option value="${k}" ${k==S.setir?'selected':''}>${n}</option>`).join('')}</select>Sensitivitas belok<input type="range" data-s="sens" min=".5" max="1.6" step=".1" value="${S.sens}">Kamera<select data-s="cam">${['Dekat','Jauh','Atas'].map((n,i)=>`<option value="${i}" ${i==S.cam?'selected':''}>${n}</option>`).join('')}</select><button data-do="menu">Ke menu utama</button>`;
  if(tab=='about')s='<p><b>OjolKu Simulator 3D</b><br>Game penggemar, tidak terafiliasi dengan perusahaan ojek online mana pun. Semua model dan suara dibuat dengan kode (Three.js, lisensi MIT).<br><br>WASD gerak, Shift ngebut, Spasi rem, E aksi (jemput, antar, isi bensin di SPBU, turun/naik), P HP, M peta, C kamera, H klakson.</p>';
  A.innerHTML=s;if(tab=='maps')drawMap($('#map'))}
 function paint(){const col=(o,a,b)=>o.traverse(m=>{if(m.material&&m.material===M(a))m.material=M(b)});
@@ -216,19 +240,19 @@ $('#phone').onclick=e=>{const d=e.target.dataset;initAudio();
  if(d.t){if(d.t=='x'){open=false;$('#phone').classList.add('hide')}else{tab=d.t;render()}return}
  if(d.do=='online'){online=!online;if(!online)offer=null;next=3}
  if(d.do=='acc'&&offer)accept();if(d.do=='rej'){offer=null;next=5}if(d.do=='cancel'){clearJob();say('Order dibatalkan')}
- if(d.do=='menu'){save();playing=false;open=false;$('#phone').classList.add('hide');$('#hud').classList.add('hide');$('#menu').classList.remove('hide')}
+ if(d.do=='menu')toMenu();
  if(d.buy){const[n,k,p,c]=GAR[d.buy];if(k=='eng'){const cost=p*(S.eng+1);if(S.eng>2)say('Mesin sudah maksimal');else if(S.money<cost)say('Uang belum cukup');else{S.money-=cost;S.eng++}}
   else{if(p&&!S.own.includes(n)){if(S.money<p)return say('Uang belum cukup');S.money-=p;S.own.push(n)}S[k]=c;paint()}save()}
  if(d.do||d.buy)render()};
-$('#phone').oninput=e=>{const k=e.target.dataset.s;if(!k)return;S[k]=k=='q'?e.target.value:+e.target.value;if(master)master.gain.value=S.vol;quality();save()};
+$('#phone').oninput=e=>{const k=e.target.dataset.s;if(!k)return;S[k]=k=='q'||k=='setir'?e.target.value:+e.target.value;if(master)master.gain.value=S.vol;k=='setir'?setir():quality();save()};
 function quality(){const q=S.q;ren.setPixelRatio(Math.min(devicePixelRatio,q=='low'?.75:q=='med'?1.25:2));ren.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.far=q=='low'?220:q=='med'?380:600;cam.updateProjectionMatrix();sc.fog.far=cam.far-20;
- ren.shadowMap.enabled=sun.castShadow=q=='high';Object.values(mats).forEach(m=>m.needsUpdate=true);road.needsUpdate=ground.material.needsUpdate=true;npcs.forEach((n,i)=>n.h.visible=i<(q=='low'?25:q=='med'?45:70))}
+ ren.shadowMap.enabled=sun.castShadow=q=='high';Object.values(mats).forEach(m=>m.needsUpdate=true);road.needsUpdate=ground.material.needsUpdate=true;npcs.forEach((n,i)=>n.on=i<(q=='low'?25:q=='med'?45:70))}
 onresize=quality;quality();
 let confirmNew=0;
 $('#menu').onclick=e=>{const m=e.target.dataset.m;if(!m)return;initAudio();
  if(m=='garasi'||m=='set'||m=='about'){toggle(m);return}
  if(m=='play'){if(saved&&Date.now()>confirmNew){confirmNew=Date.now()+4000;return say('Progres akan dihapus. Ketuk PLAY lagi, atau pilih LANJUTKAN.')}
-  const keep={vol:S.vol,q:S.q,sens:S.sens};S={...fresh(),...keep};paint();clearJob();online=false;offer=null}
+  const keep={setir:S.setir,vol:S.vol,q:S.q,sens:S.sens};S={...fresh(),...keep};paint();clearJob();online=false;offer=null}
  if(S.day!=new Date().toDateString()){S.today=0;S.day=new Date().toDateString()}
  x=S.x;z=S.z;v=0;riding=true;open=false;playing=true;$('#phone').classList.add('hide');$('#menu').classList.add('hide');$('#hud').classList.remove('hide');save();say('Buka HP lalu online untuk mencari order')};
 
@@ -245,7 +269,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
  rain.visible=wx>1;rg.setDrawRange(0,[0,0,500,1400,3000][wx]);rain.position.set(cam.position.x,-(t*25%10),cam.position.z);
  clouds.forEach(c=>{c.position.x+=dt*(2+wx*2);if(c.position.x>250)c.position.x=-250;c.material.color.setScalar((.35+day*.65)*(1-wx*.11))});
  if(frame%3==0){trees.forEach(([a,b],i)=>set(leaf,i,a+Math.sin(t*2+i)*.08*(1+wx),3.7,b,1.8,1.6,1.8,Math.sin(t*1.5+i)*.04*(1+wx)));leaf.instanceMatrix.needsUpdate=true}
- const gas=Math.max(-1,Math.min(1,(K.w||K.arrowup?1:0)-(K.s||K.arrowdown?1:0)-joy.y*(riding?0:1))),steer=(K.d||K.arrowright?1:0)-(K.a||K.arrowleft?1:0)+joy.x;
+ const gas=Math.max(-1,Math.min(1,(K.w||K.arrowup?1:0)-(K.s||K.arrowdown?1:0)-joy.y*(riding?0:1))),target_=Math.max(-1,Math.min(1,(K.d||K.arrowright?1:0)-(K.a||K.arrowleft?1:0)+joy.x+wheelX)),steer=(st+=(target_-st)*(1-Math.exp(-9*dt)));
  const run=playing&&!open;
  if(run&&riding){const g=S.fuel>0?(gas||(joy.y>.7?-1:0)):0,max=(16+S.eng*3)*(K.shift?1.4:1)*(wx>3?.85:1);
   v+=g*(K.shift?16:11)*dt;v*=1-dt*.5;if(K.space)v-=Math.sign(v)*Math.min(Math.abs(v),30*dt);v=Math.max(-4,Math.min(max,v));
@@ -268,8 +292,9 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
  npcs.forEach(n=>{if(n.sit)return;n.t+=dt*6;n.h.position.x+=n.d*dt*1.3;if(Math.abs(n.h.position.x-n.bx)>18)n.d=Math.sign(n.bx-n.h.position.x);n.h.rotation.y=n.d*Math.PI/2;pose(n.h,false,Math.sin(n.t)*.5)});
  if(playing&&online&&!job&&!offer&&(next-=dt)<0)newOffer();
  const fx=riding?x:px,fz=riding?z:pz,fh=riding?h:ph;
- if(playing){const[back,up]=[[7,3.8],[12,6],[2,28]][S.cam];cam.position.lerp(new T.Vector3(fx-Math.sin(fh)*back,up,fz-Math.cos(fh)*back),Math.min(1,dt*6));cam.lookAt(fx,1.5,fz)}
+ if(playing){const[back,up]=[[7,3.8],[12,6],[2,28]][S.cam];cam.position.lerp(new T.Vector3(fx-Math.sin(fh)*back,up,fz-Math.cos(fh)*back),1-Math.exp(-6*dt));cam.lookAt(fx,1.5,fz)}
  else{cam.position.set(x+Math.sin(t*.25)*6,2.8,z+Math.cos(t*.25)*6);cam.lookAt(x,1.3,z)}
+ const jauh=S.q=='low'?90:S.q=='med'?130:200,dekat=o=>Math.abs(o.position.x-fx)<jauh&&Math.abs(o.position.z-fz)<jauh;npcs.forEach(n=>n.h.visible=n.on&&dekat(n.h));traffic.forEach(c=>c.g.visible=dekat(c.g));
  sun.position.set(fx+40,80,fz+20);sun.target.position.set(fx,0,fz);
  if(ac){eng.frequency.value=45+Math.abs(v)*7;engG.gain.value=playing&&riding?.05:0;rainG.gain.value=[0,0,.06,.15,.3][wx];windG.gain.value=.04+wx*.03;
   if((amb-=dt)<0){amb=1+R()*3;if(day>.5&&wx<2)[2600,3100,2800].forEach((f,i)=>beep(f,.06,i*.09,'sine',.04));if(Math.hypot(fx-POI[4].x,fz-POI[4].z)<35)for(let i=0;i<8;i++)beep(150+R()*250,.1,i*.11,'triangle',.06);const c=pick(traffic);if(Math.hypot(c.g.position.x-fx,c.g.position.z-fz)<20&&R()<.4)beep(390,.25,0,'square',.05)}}
